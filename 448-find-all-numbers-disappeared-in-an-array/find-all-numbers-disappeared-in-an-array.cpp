@@ -1,23 +1,20 @@
 class Solution {
 public:
     vector<int> findDisappearedNumbers(vector<int>& nums) {
-        map<int, int> occur;
-        vector<int> arr;
+        int n = nums.size();
+        vector<int> freq(n + 1, 0);
+        vector<int> ans;
 
-        for(int i=1; i<=nums.size(); i++){
-            occur[i]++;
+        for(int num : nums) {
+            freq[num] = 1;
         }
 
-        for(int val : nums){
-            occur[val]++;
-        }
-
-        for(auto num : occur){
-            if(num.second == 1){
-                arr.push_back(num.first);
+        for(int i = 1; i <= n; i++) {
+            if(freq[i] == 0) {
+                ans.push_back(i);
             }
         }
 
-        return arr;
+        return ans;
     }
 };
